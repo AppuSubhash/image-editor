@@ -1,61 +1,75 @@
 # Python Image Editor
 
-A simple batch image processing application built with **Python** and **Pillow**. It applies multiple image editing operations to images in a folder and saves the processed results separately, keeping the original images untouched.
+A command-line image processing application built with Python and Pillow. It supports single-image and batch processing, configurable transformations, and sequential application of multiple operations while keeping original images unchanged.
 
 ## Features
 
-The application currently supports the following image processing operations:
-
-- **Grayscale Conversion** – Converts color images into grayscale.
-- **Contrast Enhancement** – Adjusts image contrast.
-- **Blur** – Applies a blur effect.
-- **Sharpen** – Enhances image sharpness.
-- **Rotation** – Rotates images by 90 degrees.
-- **Resizing** – Resizes images to 800 × 600 pixels using high-quality resampling.
+- Grayscale conversion
+- Brightness adjustment
+- Contrast adjustment
+- Blur and sharpen filters
+- Rotation with clockwise and counterclockwise directions
+- Resizing while preserving aspect ratio
+- Cropping with image-boundary validation
+- Single-image selection or batch processing
+- Multiple operations in one session
+- Unique output filenames to avoid overwriting earlier results
+- Input validation and basic error handling
+- Automated tests with pytest
 
 ## Tech Stack
 
-- **Language:** Python
-- **Image Processing:** Pillow
-- **File Handling:** Python `os` module
+- Python
+- Pillow
+- pytest
+- Python standard library: `os`
 
 ## Project Structure
 
 ```text
 image-editor/
-│
-├── imgs/                 # Input images (local only)
-├── editedImg/            # Processed images (local only)
-├── imgProcessor.py       # Main application
-├── requirements.txt      # Project dependencies
-├── .gitignore            # Files excluded from Git
-└── README.md             # Project documentation
+├── imgs/                       # Local input images (not committed)
+├── editedImg/                  # Generated images (not committed)
+├── tests/
+│   └── test_image_operations.py
+├── imgProcessor.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Getting Started
+## Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AppuSubhash/image-editor.git
 cd image-editor
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create and activate a virtual environment
+
+Windows (Git Bash):
 
 ```bash
 python -m venv .venv
-```
-
-### 3. Activate the Virtual Environment
-
-**Windows (Git Bash):**
-
-```bash
 source .venv/Scripts/activate
 ```
 
-### 4. Install Dependencies
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
@@ -63,35 +77,39 @@ python -m pip install -r requirements.txt
 
 ## Usage
 
-1. Place your images inside the `imgs/` folder.
-2. Run the application:
+1. Create an `imgs/` folder in the project root if it does not exist.
+2. Add supported images: JPG, JPEG, PNG, BMP, WEBP, or TIFF.
+3. Run the application:
 
 ```bash
 python imgProcessor.py
 ```
 
-3. The application processes the images using the available operations.
-4. Find the processed images inside the `editedImg/` folder.
+4. Choose single-image or batch processing.
+5. Select one or more operations and enter the requested settings.
+6. Processed images are written to `editedImg/`.
 
-Each processed image is saved with an operation-specific suffix to distinguish it from the original.
+Operations are applied in the order selected. Each stage is saved as a separate output file. Original input files are not modified.
 
-## Important Notes
+## Run tests
 
-- Original images are kept separate from processed images.
-- The `imgs/`, `editedImg/`, and `.venv/` directories are excluded from Git.
-- Image processing settings are currently predefined in the application.
+Run the test suite from the project root:
 
-## Future Improvements
+```bash
+python -m pytest -v
+```
 
-- Interactive operation selection.
-- User-defined rotation angles and directions.
-- Custom image dimensions with aspect ratio preservation.
-- Image cropping.
-- Input validation and error handling.
-- Support for additional image formats and processing options.
+The tests cover image transformations, resize behaviour, crop boundaries, brightness values, and unsupported operation selection.
+
+## Notes and limitations
+
+- Resize uses Pillow's `thumbnail()`, so it fits the image within the requested maximum dimensions while preserving aspect ratio; it does not force exact dimensions.
+- Crop coordinates are shared across the images selected in one run. Coordinates outside an individual image's dimensions cause that image to be skipped with an error message.
+- JPEG output is converted to RGB when necessary because JPEG does not support transparency.
+- Input images and generated outputs are excluded from Git.
 
 ## Author
 
 **Subhash**
 
-GitHub: [AppuSubhash](https://github.com/AppuSubhash)
+GitHub: https://github.com/AppuSubhash
